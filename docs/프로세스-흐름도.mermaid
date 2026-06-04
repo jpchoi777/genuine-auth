@@ -1,0 +1,72 @@
+flowchart TB
+    subgraph 사용자["👤 사용자"]
+        V[방문자<br/>비로그인]
+        C[소비자]
+        M[제조사]
+    end
+
+    subgraph 프론트엔드["🖥️ 프론트엔드 localhost:3000"]
+        HOME[메인 페이지]
+        REG[회원가입<br/>/register]
+        LOGIN[로그인<br/>/login]
+        VERIFY[제품 인증<br/>/verify]
+        MYPAGE[마이페이지<br/>/mypage]
+        MFG[제조사 관리<br/>/manufacturer]
+    end
+
+    subgraph 백엔드["⚙️ 백엔드 API localhost:5000"]
+        AUTH[인증 API<br/>/api/v1/auth]
+        PROD[제품 API<br/>/api/v1/products]
+        CERT[인증 API<br/>/api/v1/certifications]
+        MFGAPI[제조사 API<br/>/api/v1/manufacturers]
+    end
+
+    subgraph DB["🗄️ PostgreSQL genuinedb"]
+        USERS[(users)]
+        PRODUCTS[(products)]
+        CERTS[(certifications)]
+        MFGS[(manufacturers)]
+        CATEGORIES[(product_categories)]
+    end
+
+    V -->|접속| HOME
+    HOME -->|"제품 인증하기"| VERIFY
+    HOME -->|"회원가입"| REG
+    HOME -->|"로그인"| LOGIN
+    
+    REG -->|POST /auth/register| AUTH
+    AUTH -->|INSERT| USERS
+    AUTH -->|token + user| REG
+    REG -->|자동 로그인| HOME
+    
+    LOGIN -->|POST /auth/login| AUTH
+    AUTH -->|SELECT| USERS
+    AUTH -->|token + user| LOGIN
+    LOGIN -->|"소비자"| MYPAGE
+    LOGIN -->|"제조사"| MFG
+    
+    VERIFY -->|POST /certifications/verify| CERT
+    CERT -->|SELECT| PRODUCTS
+    CERT -->|INSERT| CERTS
+    CERT -->|인증 결과| VERIFY
+    
+    MYPAGE -->|GET /auth/profile| AUTH
+    MYPAGE -->|GET /products| PROD
+    
+    MFG -->|GET /manufacturers/products| MFGAPI
+    MFG -->|POST /manufacturers/products| MFGAPI
+    MFGAPI -->|SELECT / INSERT| PRODUCTS
+    MFGAPI -->|SELECT| MFGS
+    PRODUCTS -->|FK| CATEGORIES
+    PRODUCTS -->|FK| MFGS
+    CERTS -->|FK| PRODUCTS
+    CERTS -->|FK| USERS
+    MFGS -->|FK| USERS
+
+    style HOME fill:#e1f5fe
+    style VERIFY fill:#e8f5e9
+    style REG fill:#fff3e0
+    style LOGIN fill:#f3e5f5
+    style USERS fill:#ffcdd2
+    style PRODUCTS fill:#c8e6c9
+    style CERTS fill:#bbdefb

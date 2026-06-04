@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans text-gray-900 bg-gray-50;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 모바일에서 폰트 크기 자동 조정 방지 */
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+
+  /* 스크롤바 깔끔하게 */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors;
+  }
+  
+  .card {
+    @apply bg-white rounded-xl shadow-md p-6;
+  }
+
+  /* 모바일 터치 영역 최소 44px */
+  .touch-button {
+    @apply min-h-[44px] min-w-[44px];
+  }
+
+  /* 모바일 카드 패딩 축소 */
+  .card-mobile {
+    @apply p-4 md:p-6;
+  }
+
+  /* 폼 입력 필드 모바일 최적화 */
+  .input-field {
+    @apply w-full px-4 py-3 md:py-3 border border-gray-300 rounded-lg
+           focus:ring-2 focus:ring-blue-500 focus:border-transparent
+           outline-none transition-all;
+  }
+}
